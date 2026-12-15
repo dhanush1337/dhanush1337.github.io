@@ -145,3 +145,31 @@ section.visible {
   opacity: 1;
   transform: none;
 }
+article img {
+  width: 100%;          /* fills the card, never overflows */
+  height: 180px;
+  object-fit: cover;    /* crops to fit instead of stretching */
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.tags {
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+article a {
+  font-weight: 600;
+}
+
+article:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  transition: 0.2s;
+}
+
+/* Keyboard users need to see where they are */
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
