@@ -1,0 +1,118 @@
+/* ---------- 1. Variables ---------- */
+/* Define colors once, reuse everywhere. Change a color here and the whole site updates. */
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #38bdf8;
+}
+
+/* ---------- 2. Reset and base ---------- */
+* {
+  box-sizing: border-box;  /* padding no longer makes elements wider than you set */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 3. Layout (mobile first) ---------- */
+header, main, footer {
+  max-width: 900px;   /* stops lines getting too wide on big monitors */
+  margin: 0 auto;     /* centers it */
+  padding: 1.5rem;
+}
+
+header h1 {
+  font-size: 2rem;
+}
+
+header p {
+  color: var(--muted);
+}
+
+nav {
+  display: flex;       /* Flexbox: puts links in a row */
+  flex-wrap: wrap;     /* lets them wrap on tiny screens */
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.25rem;
+  display: inline-block;
+}
+
+/* ---------- 4. Project cards ---------- */
+#projects {
+  display: grid;                /* Grid: phones get one column */
+  gap: 1rem;
+}
+
+#projects h2 {
+  /* the heading shouldn't be treated as a card */
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+article {
+  background: var(--card);
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+article h3 {
+  margin-bottom: 0.5rem;
+}
+
+article p {
+  color: var(--muted);
+}
+
+/* ---------- 5. Skills ---------- */
+#skills ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+#skills li {
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 999px;   /* pill shape */
+  padding: 0.35rem 1rem;
+}
+
+/* ---------- 6. Bigger screens ---------- */
+@media (min-width: 768px) {
+  header h1 {
+    font-size: 3rem;
+  }
+
+  #projects {
+    grid-template-columns: repeat(2, 1fr);  /* two equal columns */
+  }
+}
