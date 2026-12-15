@@ -442,3 +442,201 @@ body:not(.light) #cosmos { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .galaxy, .bh-disk, .planet-svg { animation: none; }
 }
+/* ================= PROFESSIONAL POLISH ================= */
+:root {
+  --font-head: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Bold headings ---------- */
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+header, main, footer { max-width: 1000px; }
+
+/* ---------- Sticky navigation bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: block;
+  margin: 0;
+  background: var(--card);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0.55rem 1.5rem;
+}
+.brand {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+.links {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: auto;
+  overflow-x: auto;          /* on tiny phones the links scroll instead of wrapping */
+  scrollbar-width: none;
+}
+.links::-webkit-scrollbar { display: none; }
+.links a {
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.links a:hover { background: rgba(127, 127, 127, 0.18); text-decoration: none; }
+.links a.active { color: var(--accent); }
+.topbar #theme-toggle { margin: 0; flex-shrink: 0; }
+
+/* ---------- Hero ---------- */
+header { padding-top: 3rem; padding-bottom: 2rem; }
+.hero h1 { font-size: clamp(2.25rem, 7vw, 3.75rem); }
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.tagline {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 46ch;
+  margin-top: 0.75rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  justify-content: center;
+}
+@media (min-width: 768px) { .actions { justify-content: flex-start; } }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;                    /* comfortable thumb target */
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  transition: transform 0.2s, background 0.2s;
+}
+.btn:hover {
+  background: rgba(56, 189, 248, 0.15);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.btn-primary { background: var(--accent); color: #04121f; }
+.btn-primary:hover { background: var(--accent); filter: brightness(1.1); }
+body.light .btn-primary { color: #fff; }
+body.light .btn:hover { background: rgba(7, 89, 133, 0.1); }
+body.light .btn-primary:hover { background: var(--accent); }
+
+/* ---------- Section headings ---------- */
+section { margin-bottom: 4.5rem; scroll-margin-top: 80px; }  /* keeps headings clear of the sticky bar */
+h2 {
+  display: block;
+  font-size: clamp(1.6rem, 4.5vw, 2.25rem);
+  border: 0;
+  padding: 0;
+  margin-bottom: 1.75rem;
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 0.6rem;
+  border-radius: 4px;
+  background: var(--accent);
+}
+#about p { max-width: 65ch; font-size: 1.05rem; }
+
+/* ---------- Cards ---------- */
+article { padding: 1.5rem; }
+article h3 { font-size: 1.25rem; }
+.tags {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Experience timeline ---------- */
+.timeline { border-left: 2px solid var(--accent); padding-left: 1.5rem; }
+.role { position: relative; }
+.role::before {                          /* the dot on the line */
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 1.7rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+}
+.role-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+.when { color: var(--accent); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+.org { margin: 0.25rem 0 0.75rem; color: var(--text); font-weight: 500; }
+
+/* ---------- Skill groups ---------- */
+.skill-group { margin-bottom: 1.5rem; }
+.skill-group h3 {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 1px solid rgba(127, 127, 127, 0.25);
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+/* In light mode, leave room so the beach doesn't cover the footer text */
+body.light footer { padding-bottom: calc(clamp(130px, 24vh, 240px) + 1rem); }
