@@ -37,31 +37,6 @@
     </div>
   </div>
 
-  <div class="cosmic blackhole" data-depth="0.1">
-    <div class="bh-lens"></div>
-    <div class="bh-disk"></div>
-    <div class="bh-core"></div>
-    <div class="bh-disk front"></div>
-  </div>
-
-  <div class="cosmic planet" data-depth="0.2">
-    <svg class="planet-svg" viewBox="0 0 160 120">
-      <defs>
-        <radialGradient id="pl" cx="35%" cy="30%" r="75%">
-          <stop offset="0"    stop-color="#f6d7a7"/>
-          <stop offset="0.55" stop-color="#c9895a"/>
-          <stop offset="1"    stop-color="#4a2a3a"/>
-        </radialGradient>
-      </defs>
-      <g transform="rotate(-18 80 60)">
-        <!-- back half of the ring, then the planet, then the front half -->
-        <path d="M12 60 A68 16 0 0 1 148 60" fill="none" stroke="#e8c99a" stroke-opacity="0.75" stroke-width="7"/>
-        <circle cx="80" cy="60" r="34" fill="url(#pl)"/>
-        <path d="M12 60 A68 16 0 0 0 148 60" fill="none" stroke="#f3dcb4" stroke-opacity="0.9" stroke-width="7"/>
-      </g>
-    </svg>
-  </div>
-
 </div>
   <canvas id="sky" aria-hidden="true"></canvas>
  <div id="beach" aria-hidden="true">
