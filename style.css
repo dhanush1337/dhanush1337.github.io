@@ -1,13 +1,12 @@
 /* ---------- 1. Variables ---------- */
 /* Define colors once, reuse everywhere. Change a color here and the whole site updates. */
 :root {
-  --bg: #0d1117;
-  --card: #161b22;
+  --bg: #050816;                    /* near-black navy */
+  --card: rgba(13, 18, 40, 0.72);   /* translucent, so stars show faintly through cards */
   --text: #e6edf3;
-  --muted: #8b949e;
-  --accent: #4ade80;  /* lime green */
+  --muted: #9aa4b2;
+  --accent: #38bdf8;
 }
-
 /* ---------- 2. Reset and base ---------- */
 * {
   box-sizing: border-box;  /* padding no longer makes elements wider than you set */
@@ -16,7 +15,11 @@
 }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(126, 34, 206, 0.30), transparent 55%),
+    radial-gradient(ellipse at 85% 75%, rgba(29, 78, 216, 0.28), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.6;
@@ -172,4 +175,31 @@ article:hover {
 a:focus-visible, button:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
+}
+.hero {
+  display: flex;
+  flex-direction: column;   /* phone: photo above text */
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;       /* 50% turns a square into a circle */
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);   /* soft glow */
+}
+
+nav { justify-content: center; }
+
+@media (min-width: 768px) {
+  .hero {
+    flex-direction: row;    /* desktop: photo beside text */
+    text-align: left;
+    gap: 2rem;
+  }
+  nav { justify-content: flex-start; }
 }
