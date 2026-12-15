@@ -18,6 +18,20 @@
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="beach" aria-hidden="true">
+  <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+    <!-- sea -->
+    <rect y="30" width="1440" height="210" fill="#4db8d0"/>
+    <!-- foam: a wavy edge, wider than the screen so it can drift -->
+    <path class="wave" fill="#e9fbff"
+      d="M-180 125 Q-90 100 0 125 T180 125 T360 125 T540 125 T720 125
+         T900 125 T1080 125 T1260 125 T1440 125 T1620 125 V240 H-180 Z"/>
+    <!-- wet sand -->
+    <path fill="#e8cf9b" d="M0 165 Q360 140 720 160 T1440 148 V240 H0 Z"/>
+    <!-- dry sand -->
+    <path fill="#f6e2b3" d="M0 200 Q360 180 720 195 T1440 185 V240 H0 Z"/>
+  </svg>
+</div>
 
   <header>
   <div class="hero">
