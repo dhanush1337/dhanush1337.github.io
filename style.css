@@ -5,7 +5,7 @@
   --card: #161b22;
   --text: #e6edf3;
   --muted: #8b949e;
-  --accent: #38bdf8;
+  --accent: #4ade80;  /* lime green */
 }
 
 /* ---------- 2. Reset and base ---------- */
@@ -113,6 +113,6 @@ article p {
   }
 
   #projects {
-    grid-template-columns: repeat(2, 1fr);  /* two equal columns */
+    grid-template-columns: repeat(3, 1fr);  /* three equal columns */
   }
 }
