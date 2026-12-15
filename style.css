@@ -242,7 +242,7 @@ article {
   pointer-events: none;
 }
 body.light #beach { display: block; }
-#beach svg { display: block; width: 100%; height: 100%; }
+#beach .scenery{ display: block; width: 100%; height: 100%; }
 
 /* Foam drifts back and forth like the tide */
 @keyframes tide {
@@ -250,7 +250,85 @@ body.light #beach { display: block; }
   to   { transform: translateX(60px); }
 }
 .wave { animation: tide 7s ease-in-out infinite alternate; }
+/* ---------- Waves: each layer moves at its own pace ---------- */
+.wave-mid  { animation-duration: 9s;  animation-direction: alternate-reverse; }
+.wave-back { animation-duration: 12s; }
+
+/* ---------- Palms ---------- */
+.palm {
+  position: absolute;
+  bottom: 8%;                         /* % of the beach height, so they stand on the sand */
+  width: clamp(56px, 9vw, 120px);
+  aspect-ratio: 120 / 180;
+  transform-origin: 50% 100%;         /* sway from the base, not the middle */
+  animation: sway 5s ease-in-out infinite alternate;
+}
+.palm-left  { left: 3%; }
+.palm-right {
+  right: 4%;
+  scale: -1 1;                        /* mirror it, so the two trees differ */
+  width: clamp(48px, 7vw, 95px);
+  animation-duration: 6.5s;
+  animation-delay: -2s;
+}
+@keyframes sway {
+  from { transform: rotate(-2.5deg); }
+  to   { transform: rotate(2.5deg); }
+}
+
+/* ---------- Picnic ---------- */
+.picnic {
+  position: absolute;
+  bottom: 3%;
+  left: 52%;
+  width: clamp(110px, 15vw, 190px);
+  aspect-ratio: 200 / 110;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .wave { animation: none; }
+  .wave, .palm, .cloud { animation: none; }
+  .cloud:nth-child(1) { left: 12%; }
+  .cloud:nth-child(2) { left: 38%; }
+  .cloud:nth-child(3) { left: 62%; }
+  .cloud:nth-child(4) { left: 80%; }
+}
+/* ---------- Clouds ---------- */
+#clouds {
+  display: none;
+  position: fixed;
+  inset: 0;                 /* shorthand for top/right/bottom/left: 0 */
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+body.light #clouds { display: block; }
+
+/* One cloud = a pill, plus two circles bolted on with ::before and ::after */
+.cloud {
+  position: absolute;
+  top: var(--y);
+  left: 0;
+  width: 120px;
+  height: 36px;
+  background: #fff;
+  border-radius: 999px;
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 6px rgba(30, 100, 150, 0.15));
+  scale: var(--s);
+  animation: drift var(--t) linear infinite;
+  animation-delay: var(--d);
+}
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+.cloud::before { width: 52px; height: 52px; top: -26px; left: 20px; }
+.cloud::after  { width: 72px; height: 72px; top: -38px; left: 50px; }
+
+@keyframes drift {
+  from { translate: -300px 0; }
+  to   { translate: calc(100vw + 300px) 0; }
 }

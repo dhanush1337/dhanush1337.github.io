@@ -17,20 +17,89 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+  <div id="clouds" aria-hidden="true">
+  <span class="cloud" style="--y: 8%;  --s: 1.1;  --t: 120s; --d: -20s"></span>
+  <span class="cloud" style="--y: 20%; --s: 0.7;  --t: 170s; --d: -90s"></span>
+  <span class="cloud" style="--y: 32%; --s: 0.9;  --t: 140s; --d: -50s"></span>
+  <span class="cloud" style="--y: 14%; --s: 0.55; --t: 200s; --d: -140s"></span>
+</div>
   <canvas id="sky" aria-hidden="true"></canvas>
-  <div id="beach" aria-hidden="true">
-  <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
-    <!-- sea -->
-    <rect y="30" width="1440" height="210" fill="#4db8d0"/>
-    <!-- foam: a wavy edge, wider than the screen so it can drift -->
-    <path class="wave" fill="#e9fbff"
-      d="M-180 125 Q-90 100 0 125 T180 125 T360 125 T540 125 T720 125
-         T900 125 T1080 125 T1260 125 T1440 125 T1620 125 V240 H-180 Z"/>
-    <!-- wet sand -->
-    <path fill="#e8cf9b" d="M0 165 Q360 140 720 160 T1440 148 V240 H0 Z"/>
-    <!-- dry sand -->
-    <path fill="#f6e2b3" d="M0 200 Q360 180 720 195 T1440 185 V240 H0 Z"/>
+ <div id="beach" aria-hidden="true">
+
+  <!-- Palm tree drawn once here, reused below with <use> -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="palm" viewBox="0 0 120 180">
+        <!-- trunk: a smooth stroke, then dashes on top for the rings -->
+        <path d="M62 178 C58 130 68 92 56 48" fill="none" stroke="#9a6a38" stroke-width="9" stroke-linecap="round"/>
+        <path d="M62 178 C58 130 68 92 56 48" fill="none" stroke="#6b4423" stroke-width="9" stroke-dasharray="2 9"/>
+        <!-- fronds in two greens for depth -->
+        <g fill="#2f9e5b">
+          <path d="M56 46 C40 24 14 26 2 52 C20 40 40 40 56 46Z"/>
+          <path d="M56 46 C72 24 98 26 110 52 C92 40 72 40 56 46Z"/>
+          <path d="M56 46 C50 30 52 12 58 2 C64 14 64 32 56 46Z"/>
+        </g>
+        <g fill="#237a45">
+          <path d="M56 46 C46 24 32 10 12 10 C32 22 46 34 56 46Z"/>
+          <path d="M56 46 C66 24 80 10 100 10 C80 22 66 34 56 46Z"/>
+          <path d="M56 46 C34 40 14 60 12 80 C26 62 42 54 56 46Z"/>
+          <path d="M56 46 C78 40 98 60 100 80 C86 62 70 54 56 46Z"/>
+        </g>
+        <circle cx="52" cy="53" r="4.5" fill="#5a3516"/>
+        <circle cx="62" cy="54" r="4.5" fill="#5a3516"/>
+      </symbol>
+    </defs>
   </svg>
+
+  <!-- Stretchy scenery: sea, three wave layers, sand -->
+  <svg class="scenery" viewBox="0 0 1440 240" preserveAspectRatio="none">
+    <rect y="30" width="1440" height="210" fill="#3fb0cb"/>
+
+    <path class="wave wave-back" fill="#5cc4dc"
+      d="M-180 70 Q-90 55 0 70 T180 70 T360 70 T540 70 T720 70
+         T900 70 T1080 70 T1260 70 T1440 70 T1620 70 V240 H-180Z"/>
+
+    <path class="wave wave-mid" fill="#8fdcea"
+      d="M-180 98 Q-90 82 0 98 T180 98 T360 98 T540 98 T720 98
+         T900 98 T1080 98 T1260 98 T1440 98 T1620 98 V240 H-180Z"/>
+
+    <path class="wave" fill="#e9fbff" stroke="#ffffff" stroke-width="3"
+      vector-effect="non-scaling-stroke"
+      d="M-180 125 Q-90 100 0 125 T180 125 T360 125 T540 125 T720 125
+         T900 125 T1080 125 T1260 125 T1440 125 T1620 125 V240 H-180Z"/>
+
+    <path fill="#e8cf9b" d="M0 165 Q360 140 720 160 T1440 148 V240 H0Z"/>
+    <path fill="#f6e2b3" d="M0 200 Q360 180 720 195 T1440 185 V240 H0Z"/>
+  </svg>
+
+  <!-- Palm trees: normal proportions, positioned from CSS -->
+  <svg class="palm palm-left"  viewBox="0 0 120 180"><use href="#palm"/></svg>
+  <svg class="palm palm-right" viewBox="0 0 120 180"><use href="#palm"/></svg>
+
+  <!-- Picnic -->
+  <svg class="picnic" viewBox="0 0 200 110">
+    <defs>
+      <pattern id="gingham" width="16" height="12" patternUnits="userSpaceOnUse">
+        <rect width="16" height="12" fill="#fff"/>
+        <rect width="8" height="6" fill="#f87171"/>
+        <rect x="8" y="6" width="8" height="6" fill="#f87171"/>
+      </pattern>
+      <clipPath id="canopy"><path d="M26 52 Q100 -14 174 52Z"/></clipPath>
+    </defs>
+    <path d="M34 94 L166 94 L192 108 L8 108Z" fill="url(#gingham)" stroke="#e5e7eb"/>
+    <rect x="98" y="30" width="4" height="66" fill="#8a5a2b"/>
+    <g clip-path="url(#canopy)">
+      <rect x="20" y="0" width="160" height="60" fill="#ef4444"/>
+      <path d="M100 0 L58 60 L84 60Z" fill="#fff"/>
+      <path d="M100 0 L116 60 L142 60Z" fill="#fff"/>
+    </g>
+    <path d="M122 80 Q134 66 146 80" fill="none" stroke="#8a5a2b" stroke-width="3"/>
+    <rect x="120" y="80" width="28" height="17" rx="3" fill="#c98a4b"/>
+    <circle cx="62" cy="101" r="5" fill="#fde68a"/>
+    <circle cx="80" cy="100" r="4" fill="#fb923c"/>
+    <path d="M90 99 A7 7 0 0 0 104 99Z" fill="#ef4444"/>
+  </svg>
+
 </div>
 
   <header>
