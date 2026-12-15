@@ -332,3 +332,113 @@ body.light #clouds { display: block; }
   from { translate: -300px 0; }
   to   { translate: calc(100vw + 300px) 0; }
 }
+/* ---------- Cosmos (dark theme only) ---------- */
+#cosmos {
+  display: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+body:not(.light) #cosmos { display: block; }
+
+.cosmic { position: absolute; }
+
+/* --- Galaxies --- */
+.galaxy {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: spin 300s linear infinite;   /* one turn every 5 minutes */
+}
+@keyframes spin { to { rotate: 360deg; } }
+
+/* Squashing the wrapper tilts the whole spinning disk, like viewing it at an angle */
+.g-big   { top: 8%;  left: -9%;  width: clamp(260px, 44vw, 600px); opacity: 0.85; }
+.g-big .tilt   { transform: rotate(-18deg) scaleY(0.72); }
+.g-small { top: 4%;  right: 4%;  width: clamp(150px, 24vw, 340px); opacity: 0.8; }
+.g-small .tilt { transform: rotate(24deg) scaleY(0.38); }
+
+/* --- Black hole --- */
+@property --a {                 /* teaches CSS that --a is an angle, so it can animate */
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes orbit { to { --a: 360deg; } }
+
+.blackhole {
+  top: 50%;
+  right: 3%;
+  width: clamp(150px, 24vw, 320px);
+  aspect-ratio: 1;
+}
+.blackhole > div { position: absolute; }
+
+/* Light bent around the hole: a glowing ring just outside the shadow */
+.bh-lens {
+  inset: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side,
+    transparent 60%,
+    rgba(255, 200, 130, 0.95) 67%,
+    rgba(255, 120, 40, 0.4) 74%,
+    transparent 88%);
+}
+
+/* The event horizon: a perfectly black disc with a fiery glow */
+.bh-core {
+  inset: 33%;
+  border-radius: 50%;
+  background: #000;
+  box-shadow:
+    0 0 0 2px rgba(255, 214, 160, 0.9),
+    0 0 24px 6px rgba(255, 150, 60, 0.6),
+    0 0 80px 28px rgba(255, 100, 30, 0.28);
+}
+
+/* The accretion disk: a flat ellipse of hot gas, with a hollow middle */
+.bh-disk {
+  left: 0;
+  top: 35%;
+  width: 100%;
+  height: 30%;
+  border-radius: 50%;
+  background: conic-gradient(from var(--a),
+    #ffe3b0, #ff9a3c, #b13c00, #ff9a3c, #fff1cf,
+    #ff9a3c, #b13c00, #ff9a3c, #ffe3b0);
+  -webkit-mask-image: radial-gradient(ellipse closest-side,
+    transparent 32%, #000 46%, #000 68%, transparent 100%);
+          mask-image: radial-gradient(ellipse closest-side,
+    transparent 32%, #000 46%, #000 68%, transparent 100%);
+  animation: orbit 7s linear infinite;
+}
+/* A second copy, cropped to its lower half, drawn in FRONT of the hole */
+.bh-disk.front { clip-path: inset(50% 0 0 0); }
+
+/* --- Ringed planet --- */
+.planet {
+  top: 74%;
+  left: 8%;
+  width: clamp(70px, 9vw, 130px);
+}
+.planet-svg {
+  display: block;
+  width: 100%;
+  animation: bob 9s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  from { translate: 0 -8px; }
+  to   { translate: 0 8px; }
+}
+
+/* --- Phones: fewer, lighter objects --- */
+@media (max-width: 600px) {
+  .g-small, .planet { display: none; }
+  .g-big { opacity: 0.65; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galaxy, .bh-disk, .planet-svg { animation: none; }
+}

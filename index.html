@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio of Dhanush Reddy, engineering student at MIT Bengaluru.">
   <title>Dhanush Reddy | Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0d1117">
 
@@ -22,6 +22,46 @@
   <span class="cloud" style="--y: 20%; --s: 0.7;  --t: 170s; --d: -90s"></span>
   <span class="cloud" style="--y: 32%; --s: 0.9;  --t: 140s; --d: -50s"></span>
   <span class="cloud" style="--y: 14%; --s: 0.55; --t: 200s; --d: -140s"></span>
+</div>
+<div id="cosmos" aria-hidden="true">
+
+  <div class="cosmic g-big" data-depth="0.06">
+    <div class="tilt">
+      <canvas class="galaxy" width="640" height="640" data-arms="2" data-hue="215"></canvas>
+    </div>
+  </div>
+
+  <div class="cosmic g-small" data-depth="0.12">
+    <div class="tilt">
+      <canvas class="galaxy" width="640" height="640" data-arms="3" data-hue="300"></canvas>
+    </div>
+  </div>
+
+  <div class="cosmic blackhole" data-depth="0.1">
+    <div class="bh-lens"></div>
+    <div class="bh-disk"></div>
+    <div class="bh-core"></div>
+    <div class="bh-disk front"></div>
+  </div>
+
+  <div class="cosmic planet" data-depth="0.2">
+    <svg class="planet-svg" viewBox="0 0 160 120">
+      <defs>
+        <radialGradient id="pl" cx="35%" cy="30%" r="75%">
+          <stop offset="0"    stop-color="#f6d7a7"/>
+          <stop offset="0.55" stop-color="#c9895a"/>
+          <stop offset="1"    stop-color="#4a2a3a"/>
+        </radialGradient>
+      </defs>
+      <g transform="rotate(-18 80 60)">
+        <!-- back half of the ring, then the planet, then the front half -->
+        <path d="M12 60 A68 16 0 0 1 148 60" fill="none" stroke="#e8c99a" stroke-opacity="0.75" stroke-width="7"/>
+        <circle cx="80" cy="60" r="34" fill="url(#pl)"/>
+        <path d="M12 60 A68 16 0 0 0 148 60" fill="none" stroke="#f3dcb4" stroke-opacity="0.9" stroke-width="7"/>
+      </g>
+    </svg>
+  </div>
+
 </div>
   <canvas id="sky" aria-hidden="true"></canvas>
  <div id="beach" aria-hidden="true">
@@ -181,8 +221,8 @@
   <footer>
     <p>&copy; 2026 Dhanush Reddy</p>
   </footer>
-<script src="sky.js"></script>
-<script src="script.js"></script>
-<script src="script.js"></script>
+<script src="cosmos.js?v=5"></script>
+<script src="sky.js?v=5"></script>
+<script src="script.js?v=5"></script>
 </body>   
 </html>
