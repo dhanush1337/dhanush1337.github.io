@@ -63,9 +63,9 @@ function drawGalaxy(canvas) {
 document.querySelectorAll("canvas.galaxy").forEach(drawGalaxy);
 
 // ---------- Parallax: far objects drift slower than near ones ----------
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cosmosReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (!reduceMotion) {
+if (!cosmosReduceMotion) {
   const layers = document.querySelectorAll(".cosmic");
   let waiting = false;
 
