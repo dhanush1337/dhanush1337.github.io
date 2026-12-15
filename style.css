@@ -640,3 +640,10 @@ footer {
 }
 /* In light mode, leave room so the beach doesn't cover the footer text */
 body.light footer { padding-bottom: calc(clamp(130px, 24vh, 240px) + 1rem); }
+
+/* Turn off the browser's default cross-fade, because our JavaScript animates the reveal instead */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

@@ -7,10 +7,54 @@ if (localStorage.getItem("theme") === "light") {
   toggle.textContent = "🌙";
 }
 
-toggle.addEventListener("click", () => {
+function applyTheme() {
   const isLight = document.body.classList.toggle("light");
   toggle.textContent = isLight ? "🌙" : "☀️";
   localStorage.setItem("theme", isLight ? "light" : "dark");
+}
+
+toggle.addEventListener("click", () => {
+  // Progressive enhancement: animate only where the browser supports it
+  const canAnimate =
+    document.startViewTransition &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!canAnimate) {
+    applyTheme();            // older browsers and reduced-motion users: instant switch
+    return;
+  }
+
+  // Where does the ripple start? The center of the button.
+  const box = toggle.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+
+  // How big must the circle grow to cover the whole screen?
+  // The distance from the button to the FARTHEST corner.
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  // 1. Browser screenshots the page ("old"), 2. runs applyTheme, 3. screenshots again ("new")
+  const transition = document.startViewTransition(applyTheme);
+
+  // 4. Once both screenshots exist, grow a circle that reveals the new one
+  transition.ready.then(() => {
+    document.documentElement.animate(
+      {
+        clipPath: [
+          `circle(0px at ${x}px ${y}px)`,
+          `circle(${radius}px at ${x}px ${y}px)`,
+        ],
+      },
+      {
+        duration: 800,
+        easing: "ease-in-out",
+        pseudoElement: "::view-transition-new(root)",
+      }
+    );
+  });
 });
 
 // ---------- Scroll reveal ----------
