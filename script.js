@@ -174,15 +174,16 @@ document.querySelectorAll("main section").forEach((s) => spy.observe(s));
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!fine || reduce) return;      // touchscreens and reduced-motion users skip it
 
-  document.querySelectorAll("[data-magnetic]").forEach((btn) => {
-    const label = btn.querySelector(".mag-label");
-    const REACH = 80;     // how many px outside the button the pull begins
-    const PULL = 0.35;    // 0 = never moves, 1 = glued to the cursor
-    let tx = 0, ty = 0, near = false;
+  document.querySelectorAll(".btn").forEach((btn) => {
+  if (btn.closest(".topbar, article")) return;   // skip the top bar and cards
+  const label = btn.querySelector(".mag-label");
+  const REACH = 50;     // smaller zone
+  const PULL = 0.18;    // gentler pull
+  let tx = 0, ty = 0, near = false;
 
     function apply() {
       btn.style.translate = `${tx}px ${ty}px`;
-      if (label) label.style.translate = `${tx * 0.4}px ${ty * 0.4}px`;  // text drifts extra
+     if (label) label.style.translate = `${tx * 0.3}px ${ty * 0.3}px`; // text drifts extra
     }
 
     function release() {
