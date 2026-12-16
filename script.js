@@ -177,8 +177,8 @@ document.querySelectorAll("main section").forEach((s) => spy.observe(s));
   document.querySelectorAll(".btn").forEach((btn) => {
   if (btn.closest(".topbar, article")) return;   // skip the top bar and cards
   const label = btn.querySelector(".mag-label");
-  const REACH = 50;     // smaller zone
-  const PULL = 0.18;    // gentler pull
+  const REACH = 30;     // smaller zone
+  const PULL = 0.10;    // gentler pull
   let tx = 0, ty = 0, near = false;
 
     function apply() {
