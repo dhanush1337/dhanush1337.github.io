@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Dhanush Reddy, engineering student at MIT Bengaluru.">
-  <<title>Dhanush Reddy | Robotics, CAD and Computer Vision</title>
+  <meta name="description" content="Portfolio of Gundluru Dhanush Reddy, engineering student at MIT Bengaluru.">
+  <<title>Gundluru Dhanush Reddy | Robotics, CAD and Computer Vision</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#0d1117">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dhanush Reddy | Portfolio">
+<meta property="og:title" content="Gundluru Dhanush Reddy | Portfolio">
 <meta property="og:description" content="Engineering student building CAD, hardware and computer vision projects.">
 <meta property="og:url" content="https://dhanush1337.github.io/">
 <meta property="og:image" content="https://dhanush1337.github.io/images/preview.jpg">
@@ -123,13 +123,15 @@
 <nav class="topbar" aria-label="Main">
   <div class="topbar-inner">
     <a class="brand" href="#top" aria-label="Back to top">DR</a>
-    <div class="links">
+    <div class="links" id="menu">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#building">Building</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </div>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
     <button id="theme-toggle" aria-label="Toggle light and dark theme">☀️</button>
   </div>
 </nav>
@@ -137,13 +139,13 @@
 <header id="top">
   <div class="hero">
     <img class="avatar" src="images/profilephoto.jpeg"
-         alt="Portrait of Dhanush Reddy" width="140" height="140">
+         alt="Portrait of Gundluru Dhanush Reddy" width="140" height="140">
     <div>
       <p class="eyebrow">BTech · Manipal Institute of Technology, Bengaluru</p>
-      <h1>Dhanush Reddy</h1>
+      <h1>Gundluru Dhanush Reddy</h1>
       <p class="tagline">I design hardware, build robots and teach machines to see.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#projects">View my work</a>
+        <a class="btn btn-primary" href="#projects" data-magnetic><span class="mag-label">View my work</span></a>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
     </div>
@@ -204,6 +206,43 @@
 
     </section>
 
+    <section id="building">
+  <h2>Currently building</h2>
+  <div class="build-grid">
+
+    <article class="build">
+      <div class="build-top">
+        <h3>ESP32 Desk Companion</h3>
+        <span class="status">Planning</span>
+      </div>
+      <p>A small desk buddy with a screen, a knob and a button. It works alongside my laptop, noticing which app I'm using, offering work suggestions and playing animations on its display.</p>
+      <ol class="stages" aria-label="Progress: stage 2 of 4">
+        <li class="done">Research</li>
+        <li class="current">Planning</li>
+        <li>Prototype</li>
+        <li>Working</li>
+      </ol>
+      <p class="tags">ESP32 · Embedded · Hardware</p>
+    </article>
+
+    <article class="build">
+      <div class="build-top">
+        <h3>Phone-to-3D Scanner</h3>
+        <span class="status">Researching</span>
+      </div>
+      <p>An AI system that stitches ordinary phone photos into a navigable 3D model of a space, with web and mobile interfaces. It starts with a base app for rooms and larger outdoor areas, with more advanced features later.</p>
+      <ol class="stages" aria-label="Progress: stage 1 of 4">
+        <li class="current">Research</li>
+        <li>Planning</li>
+        <li>Prototype</li>
+        <li>Working</li>
+      </ol>
+      <p class="tags">Computer Vision · 3D Reconstruction · AI</p>
+    </article>
+
+  </div>
+</section>
+
  <section id="skills">
   <h2>Skills</h2>
 
@@ -247,7 +286,7 @@
 </section>
   </main>
 <footer>
-  <p>&copy; 2026 Dhanush Reddy · Built from scratch with HTML, CSS and JavaScript</p>
+  <p>&copy; 2026 Gundluru Dhanush Reddy · Built from scratch with HTML, CSS and JavaScript</p>
 </footer>
 <script src="cosmos.js?v=5"></script>
 <script src="sky.js?v=5"></script>

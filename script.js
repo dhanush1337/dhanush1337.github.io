@@ -167,3 +167,167 @@ document.querySelectorAll("main section").forEach((s) => spy.observe(s));
     });
   });
 })();
+
+// ---------- Magnetic button ----------
+(() => {
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!fine || reduce) return;      // touchscreens and reduced-motion users skip it
+
+  document.querySelectorAll("[data-magnetic]").forEach((btn) => {
+    const label = btn.querySelector(".mag-label");
+    const REACH = 80;     // how many px outside the button the pull begins
+    const PULL = 0.35;    // 0 = never moves, 1 = glued to the cursor
+    let tx = 0, ty = 0, near = false;
+
+    function apply() {
+      btn.style.translate = `${tx}px ${ty}px`;
+      if (label) label.style.translate = `${tx * 0.4}px ${ty * 0.4}px`;  // text drifts extra
+    }
+
+    function release() {
+      tx = ty = 0;
+      near = false;
+      btn.classList.remove("pulling");
+      apply();
+    }
+
+    window.addEventListener("pointermove", (e) => {
+      const r = btn.getBoundingClientRect();
+      // The button is already displaced, so measure from where it would rest.
+      // Otherwise it would chase its own movement and jitter.
+      const dx = e.clientX - (r.left + r.width / 2 - tx);
+      const dy = e.clientY - (r.top + r.height / 2 - ty);
+
+      // Distance from the button's EDGE (not its center), so wide buttons feel fair
+      const outX = Math.max(Math.abs(dx) - r.width / 2, 0);
+      const outY = Math.max(Math.abs(dy) - r.height / 2, 0);
+
+      if (Math.hypot(outX, outY) < REACH) {
+        near = true;
+        btn.classList.add("pulling");
+        tx = dx * PULL;
+        ty = dy * PULL;
+        apply();
+      } else if (near) {
+        release();       // left the zone: spring back
+      }
+    });
+
+    document.documentElement.addEventListener("mouseleave", release);
+  });
+})();
+
+// ---------- Gliding pill in the menu bar ----------
+(() => {
+  const menu = document.querySelector(".links");
+  const items = [...menu.querySelectorAll("a")];
+  const wide = window.matchMedia("(min-width: 641px)");
+
+  const pill = document.createElement("span");
+  pill.className = "pill";
+  pill.setAttribute("aria-hidden", "true");
+  menu.append(pill);
+
+  let rest = null;        // the link of the section being read
+  let hovering = false;
+
+  function moveTo(link, instant = false) {
+    if (!link || !wide.matches) {
+      pill.style.opacity = 0;
+      return;
+    }
+    if (instant) pill.classList.add("snap");        // jump without gliding
+    pill.style.setProperty("--x", link.offsetLeft + "px");
+    pill.style.setProperty("--w", link.offsetWidth + "px");
+    if (instant) {
+      void pill.offsetWidth;                        // force the browser to apply the jump now
+      pill.classList.remove("snap");
+    }
+    pill.style.opacity = 1;
+  }
+
+  items.forEach((a) => {
+    a.addEventListener("pointerenter", () => {
+      hovering = true;
+      // First appearance: pop into place. Afterwards: glide from link to link.
+      moveTo(a, pill.style.opacity !== "1");
+    });
+    a.addEventListener("pointerdown", () => moveTo(a));   // taps glide too
+    a.addEventListener("focus", () => moveTo(a));         // keyboard users get it as well
+  });
+
+  menu.addEventListener("pointerleave", () => {
+    hovering = false;
+    moveTo(rest);                                         // drift back to the current section
+  });
+  menu.addEventListener("focusout", (e) => {
+    if (!menu.contains(e.relatedTarget)) moveTo(rest);
+  });
+
+  // Your scroll-spy code from earlier toggles the "active" class. Watch for it.
+  new MutationObserver((records) => {
+    if (records.every((r) => r.target === pill)) return;  // ignore our own class changes
+    rest = items.find((a) => a.classList.contains("active")) || null;
+    if (!hovering) moveTo(rest);
+  }).observe(menu, { attributes: true, attributeFilter: ["class"], subtree: true });
+
+  // Widths change when fonts finish loading or the window resizes
+  const resettle = () => moveTo(rest, true);
+  window.addEventListener("resize", resettle);
+  document.fonts.ready.then(resettle);
+})();
+
+// ---------- Origin-aware menu (phones) ----------
+(() => {
+  const topbar = document.querySelector(".topbar");
+  const menu = document.querySelector(".links");
+  const btn = document.querySelector(".menu-btn");
+
+  function setMenu(open) {
+    if (open) {
+      // Measure where the button sits relative to the panel, so the panel
+      // grows from THAT point instead of from its own corner.
+      const b = btn.getBoundingClientRect();
+      const t = topbar.getBoundingClientRect();
+      const originX = b.left - t.left + b.width / 2 - menu.offsetLeft;
+      menu.style.setProperty("--ox", originX + "px");
+    }
+    menu.classList.toggle("open", open);
+    btn.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
+  btn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".topbar")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("open")) {
+      setMenu(false);
+      btn.focus();                                    // hand focus back, for keyboard users
+    }
+  });
+  window.addEventListener("resize", () => { if (window.innerWidth > 640) setMenu(false); });
+})();
+
+// ---------- Skeleton handoff for card images ----------
+(() => {
+  document.querySelectorAll("article img").forEach((img) => {
+    const wrap = document.createElement("div");
+    wrap.className = "media";
+    img.replaceWith(wrap);
+    wrap.append(img);
+
+    if (img.complete) {                               // already cached: no flash of skeleton
+      if (img.naturalWidth === 0) wrap.classList.add("failed");
+      return;
+    }
+    wrap.classList.add("skeleton");
+    img.addEventListener("load", () => wrap.classList.remove("skeleton"), { once: true });
+    img.addEventListener("error", () => {
+      wrap.classList.remove("skeleton");
+      wrap.classList.add("failed");
+    }, { once: true });
+  });
+})();

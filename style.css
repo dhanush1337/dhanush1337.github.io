@@ -777,3 +777,247 @@ body.light #skills li:hover { box-shadow: 0 6px 18px rgba(7, 89, 133, 0.3); }
   article, #skills li { opacity: 1; }
   section.visible article, section.visible li { animation: none; }
 }
+/* ================= CURRENTLY BUILDING ================= */
+.build-grid { display: grid; gap: 1rem; }
+@media (min-width: 768px) { .build-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.build-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+
+.status {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.status::before {                       /* a "live" blinking dot */
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: blink 1.6s ease-in-out infinite;
+}
+@keyframes blink { 50% { opacity: 0.25; } }
+
+.stages {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  margin: 1rem 0 0.9rem;
+}
+.stages li {
+  padding-top: 0.55rem;
+  border-top: 4px solid rgba(127, 127, 127, 0.3);
+  border-radius: 2px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.stages .done { border-top-color: var(--accent); color: var(--text); }
+.stages .current {
+  border-top-color: var(--accent);
+  color: var(--accent);
+  animation: blink 2s ease-in-out infinite;
+}
+
+/* ================= MAGNETIC BUTTON ================= */
+[data-magnetic] {
+  transition: translate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),   /* springy return */
+              transform 0.2s, background 0.2s, filter 0.2s;
+}
+[data-magnetic].pulling {
+  transition: translate 0.15s ease-out, transform 0.2s, background 0.2s, filter 0.2s;
+}
+.mag-label {
+  display: inline-block;
+  transition: translate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-magnetic].pulling .mag-label { transition: translate 0.15s ease-out; }
+
+/* ================= GLIDING PILL IN THE MENU BAR ================= */
+.links { position: relative; }
+.links a { z-index: 1; }
+
+.pill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  width: var(--w, 0px);
+  translate: var(--x, 0px) 0;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.25s;
+}
+.pill.snap { transition: none; }       /* used to jump somewhere without gliding */
+body.light .pill {
+  background: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+.links a::after { display: none; }     /* the pill replaces the old underline */
+
+/* ================= MENU BUTTON (phones only) ================= */
+.menu-btn {
+  display: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+.menu-btn span,
+.menu-btn span::before,
+.menu-btn span::after {
+  position: absolute;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s;
+}
+.menu-btn span { left: 50%; top: 50%; margin: -1px 0 0 -9px; }
+.menu-btn span::before, .menu-btn span::after { content: ""; left: 0; }
+.menu-btn span::before { top: -6px; }
+.menu-btn span::after  { top: 6px; }
+.menu-btn.open span { background: transparent; }                 /* three bars become an X */
+.menu-btn.open span::before { transform: translateY(6px) rotate(45deg); }
+.menu-btn.open span::after  { transform: translateY(-6px) rotate(-45deg); }
+body.light .menu-btn {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ================= ORIGIN-AWARE MENU (phones) ================= */
+@media (max-width: 640px) {
+  .menu-btn { display: block; margin-left: auto; }
+  .pill { display: none; }
+
+  .links {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 1rem;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 210px;
+    margin: 0;
+    padding: 0.5rem;
+    overflow: visible;
+    background: var(--card);
+    border: 1px solid rgba(127, 127, 127, 0.3);
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+
+    transform-origin: var(--ox, 85%) 0;    /* JavaScript sets this to the button's position */
+    scale: 0.6;
+    opacity: 0;
+    visibility: hidden;
+    transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s,
+                visibility 0s linear 0.3s;  /* hide only after the shrink finishes */
+  }
+  .links.open {
+    scale: 1;
+    opacity: 1;
+    visibility: visible;
+    transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, visibility 0s;
+  }
+
+  .links a { padding: 0.75rem 1rem; font-size: 1rem; }
+  .links a.active { color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+  body.light .links a { color: var(--text); }
+  body.light .links a:hover,
+  body.light .links a.active { color: var(--accent); }
+
+  /* Links pop in one after another */
+  .links.open a {
+    animation: menu-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--n, 0) * 45ms + 90ms);
+  }
+  .links a:nth-child(1) { --n: 0; }
+  .links a:nth-child(2) { --n: 1; }
+  .links a:nth-child(3) { --n: 2; }
+  .links a:nth-child(4) { --n: 3; }
+  .links a:nth-child(5) { --n: 4; }
+  .links a:nth-child(6) { --n: 5; }
+}
+@keyframes menu-in {
+  from { opacity: 0; translate: 0 -8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* ================= SKELETON HANDOFF ================= */
+.media {
+  position: relative;
+  height: 180px;
+  margin-bottom: 0.75rem;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(127, 127, 127, 0.14);
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  display: block;
+  object-fit: cover;
+  transition: opacity 0.6s ease, filter 0.8s ease,
+              scale 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* While loading: the image is invisible, blurred and slightly zoomed. Removing the
+   class lets all three settle smoothly, which is the "handoff". */
+.media.skeleton img { opacity: 0; filter: blur(10px); scale: 1.08; }
+
+.media::before {                         /* the shimmer sweep */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, 0.22) 50%, transparent 75%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.media.skeleton::before { opacity: 1; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer {
+  from { translate: -100% 0; }
+  to   { translate: 100% 0; }
+}
+
+.media.failed img { opacity: 0; }
+.media.failed::after {
+  content: "Image unavailable";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status::before, .stages .current, .media.skeleton::before { animation: none; }
+  .pill, .links, .media img, [data-magnetic], .mag-label { transition: none; }
+  .links.open a { animation: none; }
+}
